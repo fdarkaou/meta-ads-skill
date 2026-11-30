@@ -9,7 +9,7 @@ Flow:
   2. For each variation:
      a. Upload image (if provided) → get image_hash
      b. Create AdCreative with headline + body + image
-     c. Create Ad (status=PAUSED by default — you review before activating)
+     c. Create Ad (status=PAUSED by default - you review before activating)
   3. Report ad IDs created
 
 Usage:
@@ -189,7 +189,7 @@ def main():
 
     print(f"\n✅ {len(created)} ads created ({status})")
     for r in created:
-        print(f"  • Ad {r['ad_id']} — {r['angle']}")
+        print(f"  • Ad {r['ad_id']} - {r['angle']}")
 
     if failed:
         print(f"\n❌ {len(failed)} failures:")

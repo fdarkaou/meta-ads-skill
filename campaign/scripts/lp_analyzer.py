@@ -208,7 +208,7 @@ def analyze_lp(url: str, output_dir: str) -> dict:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="LP Analyzer — Stage 1")
+    parser = argparse.ArgumentParser(description="LP Analyzer - Stage 1")
     parser.add_argument("--url", required=True, help="Landing page URL")
     parser.add_argument("--output", required=True, help="Output directory (run dir)")
     args = parser.parse_args()

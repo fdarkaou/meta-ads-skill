@@ -1,4 +1,4 @@
-# Stage 3 & 4 — Opus Sub-Agent Prompts
+# Stage 3 & 4: Opus Sub-Agent Prompts
 
 ## Stage 3: Customer Roleplay Prompt
 
@@ -10,13 +10,13 @@ Read these files first:
 - {rundir}/lp-content.md
 - {rundir}/interview.md
 
-Your task: Become the ideal buyer for this product. Write entirely in first person, as if you ARE this person — not describing them. Channel their exact voice, vocabulary, fears, and frustrations.
+Your task: Become the ideal buyer for this product. Write entirely in first person, as if you ARE this person (not describing them). Channel their exact voice, vocabulary, fears, and frustrations.
 
 Structure your output as `customer-profile.md` with these sections:
 
 ## 1. PROBLEM & PAIN
 ### How does it show up in my daily life?
-[Write a vivid, specific scene. What triggered you to look for a solution? What does the anxiety feel like? Name the specific moments — Sunday night dread, losing a deal, seeing a competitor win. Be uncomfortably specific. Use "I" throughout.]
+[Write a vivid, specific scene. What triggered you to look for a solution? What does the anxiety feel like? Name the specific moments (Sunday night dread, losing a deal, seeing a competitor win). Be uncomfortably specific. Use "I" throughout.]
 
 ### What's the emotional weight?
 [Fear? Embarrassment? Frustration? Name the exact emotions and WHY they exist.]
@@ -29,11 +29,11 @@ Structure your output as `customer-profile.md` with these sections:
 [Describe the after-state in sensory detail. What's different in a typical Tuesday? What do you no longer worry about?]
 
 ### What's the smallest first win you'd need to believe this works?
-[Be specific — not "I'd feel better" but "I'd finally stop copy-pasting between 12 tabs"]
+[Be specific: not "I'd feel better" but "I'd finally stop copy-pasting between 12 tabs"]
 
 ## 3. BUYING PSYCHOLOGY
 ### What would make you trust this enough to pay?
-[Specific proof types: case studies, demos, guarantees, peer recommendations — and WHY each one matters to you]
+[Specific proof types: case studies, demos, guarantees, peer recommendations, and WHY each one matters to you]
 
 ### What would make you NOT buy?
 [Real objections, not generic ones. Pricing concerns, timing, past failures in this category, skepticism about specific claims]
@@ -43,7 +43,7 @@ Structure your output as `customer-profile.md` with these sections:
 
 ## 4. LANGUAGE HARVEST
 ### Exact phrases you'd use to describe your problem:
-[10-15 real phrases, the kind you'd actually type into Google or say to a friend. Not polished marketing language — raw, real words]
+[10-15 real phrases, the kind you'd actually type into Google or say to a friend. Not polished marketing language, just raw real words]
 
 ### Words/phrases that would immediately resonate in an ad:
 [What specific words or concepts would make you stop scrolling and read?]
@@ -91,12 +91,12 @@ Structure your output as `market-research.md`:
 [What do buyers say is missing from existing solutions? What makes them switch?]
 
 ## HIGH-SIGNAL PHRASES FOR AD COPY
-[Words and phrases that appear repeatedly in organic conversations — the kind of language that triggers "this was written for me" recognition]
+[Words and phrases that appear repeatedly in organic conversations: the kind of language that triggers "this was written for me" recognition]
 
 ## BUYING TRIGGERS (what makes people finally take action)
 [What specific events or frustrations push someone from "interested" to "buying"?]
 
-Write to `{rundir}/market-research.md`. Only include real, sourced material — no invented quotes.
+Write to `{rundir}/market-research.md`. Only include real, sourced material (no invented quotes).
 ```
 
 ---
@@ -109,7 +109,7 @@ In Claude Code, launch both as simultaneous Task tool calls:
 Task 1: "Customer roleplay analysis"
 System: [Stage 3 prompt with {rundir} filled in]
 
-Task 2: "Market research validation"  
+Task 2: "Market research validation"
 System: [Stage 4 prompt with {rundir} filled in]
 ```
 

@@ -22,7 +22,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-# Path to genviral CLI script — resolves to sibling skill
+# Path to genviral CLI script - resolves to sibling skill
 SKILL_ROOT = Path(__file__).parent.parent.parent.parent  # agent/skills/
 GENVIRAL_SCRIPT = SKILL_ROOT / "genviral" / "scripts" / "genviral.sh"
 
@@ -70,7 +70,7 @@ IMAGE_FORMATS = {
         "prompt_template": (
             "Dark textured background (chalkboard, kraft paper, or dark linen). "
             "Authentic handwritten white text: '{hook}'. "
-            "One central thought — no decorative borders, no heavy branding. "
+            "One central thought - no decorative borders, no heavy branding. "
             "Optional tiny hand-drawn sketch or underline for emphasis. "
             "Personal, raw, founder-voice aesthetic. Square 1:1."
         ),
@@ -155,7 +155,7 @@ def run_genviral_cmd(args_list: list, timeout: int = 120) -> dict:
 
 def download_image(url: str, dest_path: str) -> bool:
     """Download generated image from genviral CDN to local path."""
-    # Use curl with -L (follow redirects) — more reliable than urllib for CDN URLs
+    # Use curl with -L (follow redirects) - more reliable than urllib for CDN URLs
     try:
         result = subprocess.run(
             ["curl", "-sL", "-o", dest_path, url],
@@ -300,7 +300,7 @@ def generate_for_ad_set(rundir: str, ad_set_name: str, brand: dict, model: str,
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Creative Generator — Stage 7 (Genviral Studio)")
+    parser = argparse.ArgumentParser(description="Creative Generator - Stage 7 (Genviral Studio)")
     parser.add_argument("--rundir", required=True, help="Campaign run directory")
     parser.add_argument("--ad-set", help="Specific ad set name")
     parser.add_argument("--all", action="store_true", help="Generate for all ad sets")

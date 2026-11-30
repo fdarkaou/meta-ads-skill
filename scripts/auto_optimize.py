@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Step 3: Auto-Optimizer — Pause Bleeders + Recommend Budget Shifts
+Step 3: Auto-Optimizer - Pause Bleeders + Recommend Budget Shifts
 
 Rules:
   PAUSE:  adset CPA > target_cpa * 2.5x  AND  this condition has persisted 48h
@@ -60,7 +60,7 @@ def is_persistently_bad(adset_id: str, current_cpa: float, target_cpa: float, hi
         return False
 
     if key not in history:
-        return False  # First observation — seed it, don't act yet
+        return False  # First observation - seed it, don't act yet
 
     entry = history[key]
     first_bad_ts = entry.get("first_bad_ts")
@@ -82,7 +82,7 @@ def update_history(adset_id: str, current_cpa: float, target_cpa: float, history
         else:
             history[key]["cpa"] = current_cpa  # Keep first_bad_ts
     else:
-        # CPA recovered — reset history
+        # CPA recovered - reset history
         history.pop(key, None)
 
 
@@ -97,13 +97,13 @@ def run_optimizer(product: str, config: dict, dry_run: bool = False) -> dict:
     data_dir = os.path.join(os.path.dirname(__file__), "..", "data")
 
     if not target_cpa:
-        print(f"[auto-optimize] No target_cpa set for {product} — skipping CPA-based rules", file=sys.stderr)
+        print(f"[auto-optimize] No target_cpa set for {product} - skipping CPA-based rules", file=sys.stderr)
 
     # Load CPA history
     history = load_history(product, data_dir)
 
     # Get adset-level insights (last 2 days for CPA check)
-    # Note: "last_2d" is NOT a valid Meta date_preset — use explicit time_range
+    # Note: "last_2d" is NOT a valid Meta date_preset - use explicit time_range
     now = datetime.now(timezone.utc)
     date_stop = now.strftime("%Y-%m-%d")
     date_start = (now - timedelta(days=2)).strftime("%Y-%m-%d")
@@ -174,7 +174,7 @@ def run_optimizer(product: str, config: dict, dry_run: bool = False) -> dict:
 
             # ── Rule 3: Scale winners ──
             elif cpa < target_cpa * CPA_SCALE_THRESHOLD and conversions >= 5:
-                # Recommend scaling — don't auto-scale without confirmation
+                # Recommend scaling - don't auto-scale without confirmation
                 recommendations.append({
                     "type": "SCALE",
                     "reason": f"CPA ${cpa:.2f} is {CPA_SCALE_THRESHOLD*100:.0f}%+ below target (${target_cpa:.2f})",
@@ -203,7 +203,7 @@ def run_optimizer(product: str, config: dict, dry_run: bool = False) -> dict:
 
 def format_human(result: dict) -> str:
     lines = [
-        f"🤖 Auto-Optimizer — {result['product'].upper()}",
+        f"🤖 Auto-Optimizer - {result['product'].upper()}",
         f"{'[DRY RUN] ' if result['dry_run'] else ''}Evaluated {result['adsets_evaluated']} adsets",
         "",
     ]
@@ -220,7 +220,7 @@ def format_human(result: dict) -> str:
     if result["scaling_recommendations"]:
         lines.append("\n📈 SCALE RECOMMENDATIONS:")
         for r in result["scaling_recommendations"]:
-            lines.append(f"  • {r['adset_name']} — {r['reason']}")
+            lines.append(f"  • {r['adset_name']} - {r['reason']}")
             lines.append(f"    ↳ Suggested: {r['suggested_budget_increase']} budget ({r['conversions']} conversions @ ${r['cpa']:.2f})")
 
     return "\n".join(lines)

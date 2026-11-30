@@ -5,7 +5,7 @@ Reads the latest JSON outputs from health_check, auto_optimize, and copy_generat
 and compiles a single Telegram-ready morning brief.
 
 Usage:
-    python3 morning_brief.py --products genviral,buildfound [--send-telegram]
+    python3 morning_brief.py --products product-a,product-b [--send-telegram]
 
 Output: formatted message ready for Telegram, optionally sent automatically
 """
@@ -37,7 +37,7 @@ def build_brief(products: list) -> str:
     date_str = now.strftime("%A %b %d")
 
     lines = [
-        f"📊 *Meta Ads Brief — {date_str}*",
+        f"📊 *Meta Ads Brief ({date_str})*",
         "━━━━━━━━━━━━━━━━━━━━",
     ]
 
@@ -73,16 +73,16 @@ def build_brief(products: list) -> str:
             if winners:
                 w = winners[0]
                 w_cpa = f"${w['cpa']:.2f}" if w.get("cpa") is not None else "N/A CPA"
-                lines.append(f"🏆 Best: {_md_escape(w['name'])} — {w_cpa}")
+                lines.append(f"🏆 Best: {_md_escape(w['name'])} ({w_cpa})")
 
             # Top bleeder
             bleeders = health.get("bleeders", [])
             if bleeders:
                 b = bleeders[0]
                 b_cpa = f"${b['cpa']:.2f}" if b.get("cpa") is not None else "N/A CPA"
-                lines.append(f"🩸 Worst: {_md_escape(b['name'])} — {b_cpa}")
+                lines.append(f"🩸 Worst: {_md_escape(b['name'])} ({b_cpa})")
         else:
-            lines.append("_(no health data — run health_check.py first)_")
+            lines.append("_(no health data: run health_check.py first)_")
 
         # Optimizer actions
         if optimize:
@@ -106,19 +106,18 @@ def build_brief(products: list) -> str:
 
 
 def send_to_telegram(message: str):
-    """Send brief via OpenClaw's internal messaging (just prints for now — Atlas handles the actual send)."""
-    # In practice, Atlas (me) will call message tool with this text
-    # This function writes to a trigger file that the cron job / Atlas picks up
+    """Write the compiled brief to a pending file for an external notifier or cron hook."""
     trigger_path = os.path.join(DATA_DIR, "brief-pending.txt")
+    os.makedirs(DATA_DIR, exist_ok=True)
     with open(trigger_path, "w") as f:
         f.write(message)
-    print(f"[morning-brief] Brief written to {trigger_path} — Atlas will send it", file=sys.stderr)
+    print(f"[morning-brief] Brief written to {trigger_path}", file=sys.stderr)
 
 
 def main():
     parser = argparse.ArgumentParser(description="Compile and send Meta Ads morning brief")
     parser.add_argument("--products", required=True, help="Comma-separated product names")
-    parser.add_argument("--send-telegram", action="store_true", help="Write brief to pending file for Atlas to send")
+    parser.add_argument("--send-telegram", action="store_true", help="Write brief to pending file for delivery")
     args = parser.parse_args()
 
     products = [p.strip() for p in args.products.split(",")]

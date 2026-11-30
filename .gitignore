@@ -1,4 +1,4 @@
-# Sensitive — never commit
+# Sensitive (never commit)
 config.yaml
 *.env
 

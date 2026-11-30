@@ -179,7 +179,7 @@ def write_competitor_md(analysis: dict, research_prompt: str, output_dir: str):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Ad Library Scraper — Stage 5")
+    parser = argparse.ArgumentParser(description="Ad Library Scraper - Stage 5")
     parser.add_argument("--query", required=True, help="Search query (competitor name or keyword)")
     parser.add_argument("--output", required=True, help="Output directory")
     parser.add_argument("--country", default="ALL", help="Country code (default: ALL)")
@@ -202,7 +202,7 @@ def main():
 
     print(f"\n✅ Stage 5 Complete")
     if len(ads) == 0:
-        print(f"  ℹ️  No API results — Claude should do web research using the prompts in competitor-ads.md")
+        print(f"  ℹ️  No API results - Claude should do web research using the prompts in competitor-ads.md")
 
 
 if __name__ == "__main__":

@@ -5,9 +5,9 @@ Creates campaign → ad sets → uploads images → creates creatives → create
 All PAUSED by default.
 
 Usage:
-    python3 upload_to_meta.py --rundir runs/genviral-2026-03-02/ --product genviral
-    python3 upload_to_meta.py --rundir runs/genviral-2026-03-02/ --product genviral --dry-run
-    python3 upload_to_meta.py --rundir runs/genviral-2026-03-02/ --product genviral --campaign-id 123  # skip campaign creation
+    python3 upload_to_meta.py --rundir runs/my-product-2026-03-02/ --product my-product
+    python3 upload_to_meta.py --rundir runs/my-product-2026-03-02/ --product my-product --dry-run
+    python3 upload_to_meta.py --rundir runs/my-product-2026-03-02/ --product my-product --campaign-id 123  # skip campaign creation
 """
 
 import argparse
@@ -102,12 +102,8 @@ CTA_MAP = {
     "Sign Up": "SIGN_UP",
     "Get Started": "GET_STARTED",
     "See How It Works": "LEARN_MORE",
-    "Try Genviral Free": "SIGN_UP",
     "See It In Action": "LEARN_MORE",
-    "Fix Your Reach": "LEARN_MORE",
-    "Try AI Studio Free": "SIGN_UP",
     "See the Workflow": "LEARN_MORE",
-    "Join 3,296 Businesses": "SIGN_UP",
     "Learn More": "LEARN_MORE",
 }
 
@@ -156,14 +152,14 @@ def main():
 
     page_id = product_config.get("page_id", "")
     pixel_id = product_config.get("pixel_id", "")
-    link_url = product_config.get("lp_url", "https://genviral.io")
+    link_url = product_config.get("lp_url", "https://example.com")
     ig_id = product_config.get("ig_account_id", "")
 
     countries = [c.strip() for c in args.countries.split(",")]
     budget_cents = int(args.daily_budget * 100)
 
-    # ── Step 1: Create Campaign ──
-    campaign_name = args.campaign_name or f"GV/2026/Q1/ACQ"
+    # -- Step 1: Create Campaign --
+    campaign_name = args.campaign_name or f"{args.product.upper()}/ACQ"
     campaign_id = args.campaign_id
 
     if not campaign_id:
@@ -213,19 +209,11 @@ def main():
         cta_type = CTA_MAP.get(cta_text, "LEARN_MORE")
         ad_link_url = copy_data.get("link_url", link_url)
 
-        # Clean ad set name for Meta (e.g. "ad-set-01-tool-consolidation" → "GV/Q1/ToolStack")
-        short_names = {
-            "ad-set-01-tool-consolidation": "GV/Q1/ToolStack",
-            "ad-set-02-volume": "GV/Q1/Volume",
-            "ad-set-03-ai-creation": "GV/Q1/AICreate",
-            "ad-set-04-anti-shadowban": "GV/Q1/NoShadow",
-            "ad-set-05-social-proof": "GV/Q1/Proof",
-        }
-        meta_adset_name = short_names.get(ad_set_name, ad_set_name)
+        meta_adset_name = ad_set_name
 
         print(f"\n  📦 {meta_adset_name}")
 
-        # Create ad set (no individual budget — CBO distributes)
+        # Create ad set (no individual budget; CBO distributes)
         if args.dry_run:
             print(f"    [DRY RUN] Would create ad set: {meta_adset_name}")
             adset_id = f"DRY_RUN_{ad_set_name}"

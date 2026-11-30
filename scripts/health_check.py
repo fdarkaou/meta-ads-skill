@@ -99,11 +99,11 @@ def run_health_check(product: str, config: dict, days: int = 7) -> dict:
             else:
                 entry["status"] = "OK"
         elif cpa and not target_cpa:
-            # No target set — still track by CPA
+            # No target set - still track by CPA
             entry["status"] = "NO_TARGET"
             winners.append(entry)
         else:
-            # No CPA data (no conversions yet) — don't call it a winner
+            # No CPA data (no conversions yet) - don't call it a winner
             entry["status"] = "INSUFFICIENT_DATA"
 
     # ── Frequency alerts (adset level) ──
@@ -150,7 +150,7 @@ def run_health_check(product: str, config: dict, days: int = 7) -> dict:
 def format_human(result: dict) -> str:
     s = result["summary"]
     lines = [
-        f"📊 Meta Ads Health — {result['product'].upper()} ({result['period_days']}d)",
+        f"📊 Meta Ads Health - {result['product'].upper()} ({result['period_days']}d)",
         f"Account: {result['account']}",
         "",
         f"💰 Spend: ${s['total_spend']:.2f}",
@@ -167,19 +167,19 @@ def format_human(result: dict) -> str:
         for w in result["winners"][:3]:
             cpa_str = f"CPA ${w['cpa']:.2f}" if w["cpa"] is not None else "CPA N/A"
             roas_str = f"ROAS {w['roas']:.1f}x" if w["roas"] is not None else ""
-            lines.append(f"  • {w['name']} — {cpa_str} {roas_str} | Spend ${w['spend']:.2f}")
+            lines.append(f"  • {w['name']} - {cpa_str} {roas_str} | Spend ${w['spend']:.2f}")
 
     if result["bleeders"]:
         lines.append("\n🩸 BLEEDERS:")
         for b in result["bleeders"][:3]:
             cpa_str = f"CPA ${b['cpa']:.2f}" if b["cpa"] is not None else "CPA N/A"
-            lines.append(f"  • {b['name']} — {cpa_str} | Spend ${b['spend']:.2f}")
+            lines.append(f"  • {b['name']} - {cpa_str} | Spend ${b['spend']:.2f}")
 
     if result["frequency_alerts"]:
         lines.append("\n⚠️  FREQUENCY ALERTS:")
         for f in result["frequency_alerts"][:5]:
             icon = "🚨" if f["severity"] == "HIGH" else "⚠️"
-            lines.append(f"  {icon} {f['adset_name']} — freq {f['frequency']:.1f} | CTR {f['ctr']:.2f}%")
+            lines.append(f"  {icon} {f['adset_name']} - freq {f['frequency']:.1f} | CTR {f['ctr']:.2f}%")
 
     return "\n".join(lines)
 

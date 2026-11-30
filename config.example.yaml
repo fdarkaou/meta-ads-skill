@@ -1,6 +1,6 @@
-# Meta Ads Skill — Configuration
+# Meta Ads Skill Configuration
 # Copy this to config.yaml and fill in your values.
-# NEVER commit config.yaml — it contains your API tokens.
+# NEVER commit config.yaml: it contains your API tokens.
 
 # Meta Graph API access token (System User token, never-expiring)
 # How to get: business.facebook.com → Settings → System Users → Generate Token

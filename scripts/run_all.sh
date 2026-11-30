@@ -47,7 +47,7 @@ print(','.join(cfg['products'].keys()))
 fi
 
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "🔄 Meta Ads Pipeline — $(date '+%Y-%m-%d %H:%M UTC')"
+echo "🔄 Meta Ads Pipeline - $(date '+%Y-%m-%d %H:%M UTC')"
 echo "Products: $PRODUCTS"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
@@ -65,18 +65,18 @@ for product in "${PRODUCT_LIST[@]}"; do
 
   echo "▶ Step 1: Health check…"
   $PYTHON "$SCRIPT_DIR/health_check.py" --product "$product" --config "$CONFIG" || {
-    echo "⚠️  Health check failed for $product — continuing"
+    echo "⚠️  Health check failed for $product - continuing"
   }
 
   echo "▶ Step 2: Auto-optimizer…"
   $PYTHON "$SCRIPT_DIR/auto_optimize.py" --product "$product" --config "$CONFIG" ${DRY_RUN:+"$DRY_RUN"} || {
-    echo "⚠️  Optimizer failed for $product — continuing"
+    echo "⚠️  Optimizer failed for $product - continuing"
   }
 
   if [ "$SKIP_COPY" = false ]; then
     echo "▶ Step 3: Copy generator…"
     $PYTHON "$SCRIPT_DIR/copy_generator.py" --product "$product" --config "$CONFIG" || {
-      echo "⚠️  Copy generator failed for $product — continuing"
+      echo "⚠️  Copy generator failed for $product - continuing"
     }
   else
     echo "▶ Step 3: Copy generator skipped (--skip-copy)"
@@ -89,5 +89,5 @@ $PYTHON "$SCRIPT_DIR/morning_brief.py" --products "$PRODUCTS"
 
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "✅ Pipeline complete — $(date '+%H:%M UTC')"
+echo "✅ Pipeline complete - $(date '+%H:%M UTC')"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

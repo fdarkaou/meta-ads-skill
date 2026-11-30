@@ -4,9 +4,9 @@ Meta Campaign Orchestrator
 Manages the 8-stage workflow: creates run directory, tracks progress, handles stage execution.
 
 Usage:
-    python3 orchestrate.py --url https://genviral.io --product genviral
-    python3 orchestrate.py --url https://genviral.io --from-stage 6
-    python3 orchestrate.py --url https://genviral.io --dry-run
+    python3 orchestrate.py --url https://example.com --product my-product
+    python3 orchestrate.py --url https://example.com --from-stage 6
+    python3 orchestrate.py --url https://example.com --dry-run
 """
 
 import argparse
@@ -111,30 +111,30 @@ def print_handoff_instructions(run_dir: str, product: str):
     """Print instructions for Claude Code to take over the complex stages."""
     print(f"""
 {'='*60}
-HANDOFF TO CLAUDE (Atlas)
+HANDOFF TO CLAUDE CODE
 {'='*60}
 Run directory: {run_dir}
 
 The following stages require Claude's reasoning:
 
-STAGE 2 — Deep Interview:
-  Ask Fekri these 5 questions (one at a time), save answers to {run_dir}/interview.md
+STAGE 2 (Deep Interview):
+  Ask the user these 5 questions (one at a time), save answers to {run_dir}/interview.md
 
-STAGE 3+4 — Parallel Opus Research:
+STAGE 3+4 (Parallel Opus Research):
   Read references/stage-prompts.md for exact prompts
   Launch both as parallel Task sub-agents (both write to {run_dir}/)
 
-STAGE 6 — Campaign Strategy:
+STAGE 6 (Campaign Strategy):
   Read: brand.json, interview.md, customer-profile.md, market-research.md, competitor-ads.md
   Write: strategy.md with 4-5 scored angles
-  Present to Fekri → wait for approval
+  Present to the user -> wait for approval
 
-STAGE 7 — Creative Generation:
+STAGE 7 (Creative Generation):
   Run: python3 scripts/generate_creatives.py --rundir {run_dir} --all
   OR generate per ad set:
   python3 scripts/generate_creatives.py --rundir {run_dir} --ad-set ad-set-01-NAME
 
-STAGE 8 — Upload (after approval):
+STAGE 8 (Upload, after approval):
   python3 scripts/upload_to_meta.py --rundir {run_dir} --product {product}
 """)
 
@@ -142,14 +142,14 @@ STAGE 8 — Upload (after approval):
 def main():
     parser = argparse.ArgumentParser(description="Meta Campaign Orchestrator")
     parser.add_argument("--url", required=True, help="Landing page URL")
-    parser.add_argument("--product", default="genviral", help="Product name (default: genviral)")
+    parser.add_argument("--product", default="my-product", help="Product name (default: my-product)")
     parser.add_argument("--from-stage", type=int, default=1, help="Resume from stage N")
     parser.add_argument("--dry-run", action="store_true", help="No mutations, show what would happen")
     args = parser.parse_args()
 
     print(f"""
 ╔══════════════════════════════════════════════════════════╗
-║          META CAMPAIGN BUILDER — /meta-campaign          ║
+║          META CAMPAIGN BUILDER (/meta-campaign)          ║
 ╚══════════════════════════════════════════════════════════╝
   URL: {args.url}
   Product: {args.product}

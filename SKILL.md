@@ -1,32 +1,34 @@
 ---
 name: meta-ads
-description: "Autonomous Meta Ads manager AND campaign builder. Two modes: (1) Daily ops - monitor campaigns, auto-pause bleeders, shift budget to winners, generate copy, deliver morning brief. (2) /meta-campaign - 8-stage campaign builder that takes a landing page URL and produces upload-ready ad creatives (images via Genviral Studio + copy) for 4-5 ad sets. Use when asked to build new Meta ad campaigns or check Meta Ads performance."
+description: "Deprecated v1 Meta Ads manager and campaign builder. Superseded by fdarkaou/ad-factory."
 ---
 
-# Meta Ads Skill
+# Meta Ads Skill (Deprecated)
 
-An [OpenClaw](https://openclaw.ai) skill for autonomous Meta Ads management and campaign building.
+> **Deprecated:** This was the v1 Meta Ads skill. Use [ad-factory](https://github.com/fdarkaou/ad-factory) instead (Claude Code + official Meta Ads MCP + deterministic kill rules + approval gates).
 
-**Companion skill:** [genviral-skill](https://github.com/fdarkaou/genviral-skill) — image generation in Stage 7 uses the [Genviral Studio API](https://genviral.io).
+An AI agent skill for Meta Ads management and campaign building.
+
+**Companion skill:** [genviral-skill](https://github.com/fdarkaou/genviral-skill): image generation in Stage 7 uses the [Genviral Studio API](https://genviral.io).
 
 ---
 
 ## Two Modes
 
 ### Mode 1: Daily Ops
-Automated monitoring, optimization, copy generation, morning brief.
+Automated monitoring, optimization, copy generation, and daily brief compilation.
 
 ```bash
-bash scripts/run_all.sh genviral          # full pipeline
+bash scripts/run_all.sh my-product        # full pipeline
 bash scripts/run_all.sh --dry-run         # no mutations
-python3 scripts/health_check.py --product genviral --days 7
-python3 scripts/auto_optimize.py --product genviral --dry-run
-python3 scripts/copy_generator.py --product genviral --count 5
+python3 scripts/health_check.py --product my-product --days 7
+python3 scripts/auto_optimize.py --product my-product --dry-run
+python3 scripts/copy_generator.py --product my-product --count 5
 ```
 
-### Mode 2: /meta-campaign — Campaign Builder
+### Mode 2: `/meta-campaign` (Campaign Builder)
 
-8-stage workflow: **URL → research → strategy → creatives → upload**
+8-stage workflow: **URL -> research -> strategy -> creatives -> upload**
 
 Images generated via **[Genviral Studio API](https://genviral.io)** (`google/nano-banana-2` by default).
 
@@ -59,7 +61,7 @@ python3 campaign/scripts/upload_to_meta.py \
 |---|-------|------|--------------|
 | 1 | LP Analysis | Auto | Scrapes landing page, extracts brand identity |
 | 2 | Deep Interview | Human | 5 strategic questions about your product + audience |
-| 3 | Customer Roleplay | Opus sub-agent | AI becomes the ideal buyer — writes first-person pain, language, fears |
+| 3 | Customer Roleplay | Opus sub-agent | AI becomes the ideal buyer and writes first-person pain, language, fears |
 | 4 | Market Research | Opus sub-agent (parallel) | Reddit + forum language mining, competitor review patterns |
 | 5 | Competitor Analysis | Auto | Meta Ad Library patterns |
 | 6 | Campaign Strategy | **Approval gate** | 4-5 scored angles + ad set architecture |
@@ -91,10 +93,10 @@ python3 campaign/scripts/upload_to_meta.py \
 
 ```bash
 cp config.example.yaml config.yaml
-# Edit config.yaml — add your access_token and product details
+# Edit config.yaml to add your access_token and product details
 ```
 
-Get a token: `business.facebook.com → Settings → System Users → Generate Token`
+Get a token: `business.facebook.com -> Settings -> System Users -> Generate Token`
 Required permissions: `ads_management`, `ads_read`, `pages_manage_ads`, `business_management`
 
 ### 2. Genviral API key (for image generation)
@@ -104,7 +106,7 @@ export GENVIRAL_API_KEY="your_key_here"
 ```
 
 Get a key at [genviral.io](https://genviral.io). Uses Studio credits.
-Models: `google/nano-banana-2` (default, 1 credit) · `google/nano-banana-pro` (2 credits, `--pro` flag)
+Models: `google/nano-banana-2` (default, 1 credit) | `google/nano-banana-pro` (2 credits, `--pro` flag)
 
 ### 3. Install deps
 
@@ -126,33 +128,33 @@ python3 campaign/scripts/generate_creatives.py --rundir /tmp/test/ --ad-set ad-s
 
 ```
 meta-ads-skill/
-  SKILL.md                      ← This file (OpenClaw skill descriptor)
-  config.example.yaml           ← Template — copy to config.yaml (gitignored)
-  config.yaml                   ← YOUR config (gitignored, never commit)
+  SKILL.md                      <- This file (skill descriptor)
+  config.example.yaml           <- Template (copy to config.yaml)
+  config.yaml                   <- YOUR config (gitignored, never commit)
 
-  scripts/                      ← Daily ops
-    meta_api.py                 ← Meta Graph API wrapper
-    health_check.py             ← Campaign health (5 key questions)
-    auto_optimize.py            ← Auto-pause bleeders, scale winners
-    copy_generator.py           ← Generate copy variations from top performers
-    ad_uploader.py              ← Upload ads to Meta
-    morning_brief.py            ← Compile + send morning brief
-    run_all.sh                  ← Full pipeline runner
+  scripts/                      <- Daily ops
+    meta_api.py                 <- Meta Graph API wrapper
+    health_check.py             <- Campaign health (5 key questions)
+    auto_optimize.py            <- Auto-pause bleeders, recommend scaling
+    copy_generator.py           <- Generate copy variations from top performers
+    ad_uploader.py              <- Upload ads to Meta
+    morning_brief.py            <- Compile morning brief
+    run_all.sh                  <- Full pipeline runner
 
-  campaign/                     ← /meta-campaign builder
+  campaign/                     <- /meta-campaign builder
     scripts/
-      orchestrate.py            ← Main entry point
-      lp_analyzer.py            ← Stage 1: LP scraping + brand extraction
-      ad_library.py             ← Stage 5: Meta Ad Library research
-      generate_creatives.py     ← Stage 7: Image gen via Genviral Studio
-      upload_to_meta.py         ← Stage 8: Upload creatives to Meta
+      orchestrate.py            <- Main entry point
+      lp_analyzer.py            <- Stage 1: LP scraping + brand extraction
+      ad_library.py             <- Stage 5: Meta Ad Library research
+      generate_creatives.py     <- Stage 7: Image gen via Genviral Studio
+      upload_to_meta.py         <- Stage 8: Upload creatives to Meta
     references/
-      stage-prompts.md          ← Opus sub-agent prompts (stages 3+4)
-      creative-formats.md       ← Image format templates + copy.md template
-      genviral-config.md        ← Example product config (customize for yours)
+      stage-prompts.md          <- Opus sub-agent prompts (stages 3+4)
+      creative-formats.md       <- Image format templates + copy.md template
+      example-config.md         <- Example product config (customize for yours)
 
-  campaign/runs/                ← YOUR campaign output (gitignored)
-  data/                         ← YOUR campaign data/history (gitignored)
+  campaign/runs/                <- YOUR campaign output (gitignored)
+  data/                         <- YOUR campaign data/history (gitignored)
 ```
 
 ---
@@ -165,13 +167,13 @@ This repo uses a **public code / private data** split. Your campaign runs and co
 # Pull latest skill updates without touching your data
 git pull origin main
 
-# Your campaign/runs/, data/, and config.yaml are safe — they're gitignored
+# Your campaign/runs/, data/, and config.yaml are gitignored and untouched
 ```
 
 ---
 
 ## Related
 
-- [genviral-skill](https://github.com/fdarkaou/genviral-skill) — full Genviral Partner API skill (scheduling, analytics, content pipeline, Studio image/video gen)
-- [Genviral](https://genviral.io) — the platform powering image generation in Stage 7
-- [OpenClaw](https://openclaw.ai) — the agent runtime this skill is built for
+- [ad-factory](https://github.com/fdarkaou/ad-factory): v2 successor using Claude Code + official Meta Ads MCP
+- [genviral-skill](https://github.com/fdarkaou/genviral-skill): full Genviral Partner API skill (scheduling, analytics, content pipeline, Studio image/video gen)
+- [Genviral](https://genviral.io): the platform powering image generation in Stage 7

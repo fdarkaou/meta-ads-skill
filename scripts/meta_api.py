@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Meta Ads API Core Library
-Wraps the Meta Marketing API (Graph API v21.0) for use in OpenClaw skills.
+Wraps the Meta Marketing API (Graph API v21.0) for use in AI agent skills.
 All calls use a long-lived System User access token stored in config.
 
 Usage:
@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 
 API_BASE = "https://graph.facebook.com/v21.0"
 
-# Meta returns action types with various prefixes — map short config names to all known variants
+# Meta returns action types with various prefixes; map short config names to all known variants
 ACTION_TYPE_ALIASES = {
     "purchase": {"purchase", "omni_purchase", "offsite_conversion.fb_pixel_purchase"},
     "lead": {"lead", "onsite_conversion.lead_grouped", "offsite_conversion.fb_pixel_lead"},
@@ -124,7 +124,7 @@ class MetaAPI:
                 code = err.get("code")
                 msg = err.get("message", str(e))
 
-                # Rate limit — retry with backoff
+                # Rate limit - retry with backoff
                 if code in RATE_LIMIT_CODES and attempt < 2:
                     wait = 60 * (attempt + 1)
                     print(f"[meta-api] Rate limit hit (code {code}), waiting {wait}s...", file=sys.stderr)
@@ -389,7 +389,7 @@ class MetaAPI:
         with open(image_path, "rb") as f:
             file_data = f.read()
 
-        # Build multipart body (no access_token in body — Bearer header handles auth)
+        # Build multipart body (no access_token in body - Bearer header handles auth)
         lines = []
         lines.append(f"--{boundary}".encode())
         lines.append(f'Content-Disposition: form-data; name="filename"; filename="{filename}"'.encode())

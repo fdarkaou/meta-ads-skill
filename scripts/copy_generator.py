@@ -5,7 +5,7 @@ Analyzes your top-performing ads (by CPA/ROAS), extracts the patterns
 (hooks, angles, CTAs), then generates N new variations using Claude.
 
 Usage:
-    python3 copy_generator.py --product genviral [--count 5] [--config config.yaml]
+    python3 copy_generator.py --product my-product [--count 5] [--config config.yaml]
 
 Output:
     Prints generated ad variations + writes to data/copy-{product}-latest.json
@@ -121,15 +121,7 @@ def generate_copy_with_claude(patterns: dict, product_cfg: dict, count: int) -> 
 
     api_key = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("CLAUDE_API_KEY")
     if not api_key:
-        # Try to load from openclaw config
-        config_path = os.path.expanduser("~/.openclaw/openclaw.json")
-        if os.path.exists(config_path):
-            with open(config_path) as f:
-                oc = json.load(f)
-            api_key = oc.get("anthropicApiKey") or oc.get("apiKey")
-
-    if not api_key:
-        raise RuntimeError("No ANTHROPIC_API_KEY found. Set it in env or ~/.openclaw/openclaw.json")
+        raise RuntimeError("No ANTHROPIC_API_KEY found. Export ANTHROPIC_API_KEY in your environment.")
 
     product_name = product_cfg.get("name", "our product")
     product_desc = product_cfg.get("description", "")
@@ -262,9 +254,9 @@ def main():
     if args.json:
         print(json.dumps(result, indent=2))
     else:
-        print(f"\n✍️  {args.count} New Ad Copy Variations — {args.product.upper()}\n")
+        print(f"\n✍️  {args.count} New Ad Copy Variations ({args.product.upper()})\n")
         for v in variations:
-            print(f"━━━ Variation {v.get('id', '?')} — {v.get('angle', '')} ━━━")
+            print(f"━━━ Variation {v.get('id', '?')}: {v.get('angle', '')} ━━━")
             print(f"📢 Headline: {v.get('headline', '')}")
             print(f"📝 Body:\n{v.get('primary_text', '')}")
             print(f"🔘 CTA: {v.get('cta_type', '')}")
